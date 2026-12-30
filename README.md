@@ -124,4 +124,6 @@ The tests simulate provider responses. They cover request validation, streaming,
 
 ## Planned features
 
+Follow the [step-by-step RAG roadmap](ROADMAP.md) for the build order, class names and acceptance checks.
+
 The document routes, ingestion, embeddings, vector storage, retrieval, reranking, prompts and RAG pipeline are empty placeholders under `src/v1/`. The Docker files are also placeholders. Use the Uvicorn command above for local development.
