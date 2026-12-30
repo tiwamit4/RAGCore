@@ -60,20 +60,56 @@ The API writes timestamped logs to the terminal on standard error. Each request 
 
 The application logger omits prompts, replies, query strings, credentials and raw provider errors. Uvicorn has its own access log. Keep secrets out of URLs.
 
-## Code guide
+## Folder structure
 
-Follow a request through these classes when reviewing the implementation.
+The tree highlights the main files. Entries marked `planned` are empty placeholders.
 
-| File | Responsibility |
-| --- | --- |
-| `main.py`, `src/application.py` | Expose the ASGI app and register `V1Router`. |
-| `src/v1/router.py`, `src/v1/routers/chat.py` | Register the endpoint and return a streaming response. |
-| `src/v1/schemas/chat.py` | Validate input with `ChatRequest`. |
-| `src/settings.py`, `src/dependencies.py` | Load and cache shared settings. |
-| `src/v1/dependencies.py` | Build the configured services, provider and controller. |
-| `src/v1/controllers/chat.py` | Map provider failures to HTTP errors. |
-| `src/v1/core/llm_provider.py` | Select the first service that produces text and preserve its first chunk. |
-| `src/v1/core/groq_service.py`, `src/v1/core/gemini_service.py` | Call each provider and yield text chunks. |
+```text
+RAG/
+├── main.py                        # ASGI entry point (main:app)
+├── requirements.txt               # Python dependencies
+├── .env.example                   # Copy to .env for local settings
+├── config/                        # Static configuration
+├── models/                        # Local model weights
+├── research/                      # Experiments and notebooks
+├── src/
+│   ├── application.py             # Application startup and shutdown
+│   ├── settings.py                # API keys and model settings
+│   ├── dependencies.py            # Shared settings cache
+│   ├── logger.py                  # Request IDs and streaming duration
+│   └── v1/
+│       ├── router.py              # V1Router registers routes under /v1
+│       ├── dependencies.py        # Connects services to ChatController
+│       ├── routers/
+│       │   ├── chat.py            # POST /v1/chat/stream
+│       │   └── documents.py       # planned
+│       ├── schemas/
+│       │   ├── chat.py            # ChatRequest validates the message
+│       │   └── documents.py       # planned
+│       ├── controllers/
+│       │   ├── chat.py            # Maps provider failures to HTTP errors
+│       │   └── documents.py       # planned
+│       ├── core/
+│       │   ├── llm_provider.py    # Chooses a provider before streaming
+│       │   ├── groq_service.py    # Primary stream
+│       │   ├── gemini_service.py  # Backup stream
+│       │   ├── document_loader.py # planned
+│       │   ├── chunker.py         # planned
+│       │   ├── embeddings.py      # planned
+│       │   ├── retriever.py       # planned
+│       │   ├── reranker.py        # planned
+│       │   └── rag_pipeline.py    # planned
+│       ├── db/
+│       │   └── vector_store.py    # planned
+│       ├── prompts/
+│       │   └── prompt.py          # planned
+│       └── utils/                 # Shared helpers (planned)
+└── tests/
+    ├── unit/
+    │   └── test_llm_provider.py   # Provider selection and interruptions
+    └── integration/
+        └── test_chat_api.py       # Endpoint behavior and logging
+```
 
 ## Offline tests
 
