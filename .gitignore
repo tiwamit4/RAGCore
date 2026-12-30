@@ -1,0 +1,67 @@
+# Local secrets and environment overrides
+.env
+.env.*
+!.env.example
+.envrc
+/.secrets/
+/secrets/
+*.key
+*.pem
+
+# Python environments, caches and builds
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.tox/
+.nox/
+.cache/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+build/
+dist/
+*.egg-info/
+
+# Local documents, model weights and vector indexes
+/data/
+/models/**
+!/models/.gitkeep
+/uploads/
+/vector_store/
+/qdrant_storage/
+/chroma_db/
+*.faiss
+*.safetensors
+*.gguf
+.ipynb_checkpoints/
+
+# Local databases, journals and logs
+/chat_history/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+/logs/
+*.log
+*.log.*
+
+# Frontend dependencies and build caches
+node_modules/
+.bun/
+.vite/
+
+# Editor and OS temporary files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db

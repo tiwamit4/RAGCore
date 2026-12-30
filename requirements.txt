@@ -1,0 +1,5 @@
+fastapi==0.170.4
+groq==0.37.1
+python-dotenv==1.2.5
+uvicorn==0.58.0
+httpx==0.29.0
